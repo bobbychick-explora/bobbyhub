@@ -1,0 +1,23 @@
+{
+  "name": "@bobbyhub/countdown",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
+    "simulate": "evenhub-simulator http://127.0.0.1:5174/",
+    "qr": "evenhub qr",
+    "build": "tsc --noEmit && vite build",
+    "pack": "npm run build && evenhub pack app.json dist --sdk-ver 0.0.16 --output countdown.ehpk",
+    "widget:serve": "node --disable-warning=ExperimentalWarning --experimental-strip-types widget/server.mjs"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "0.0.16"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "0.3.1",
+    "@evenrealities/evenhub-simulator": "0.9.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

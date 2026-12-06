@@ -1,2 +1,49 @@
-# bobbyhub
-Even Realities projets
+# BobbyHub
+
+Workspace for Even Hub plugins for the Even Realities G2 glasses. The starter in `apps/starter` uses Vite, TypeScript, and the official Even Hub SDK. It displays a tap counter on the glasses and opens the system exit confirmation on a double-tap.
+
+## Countdown
+
+The countdown in `apps/countdown` starts at one minute. On the glasses, tap to start, pause, resume, or restart after time runs out. Swipe up or down to set the duration while ready or finished. While paused, swipes change the remaining time for the current run. Reset and restart still use the configured duration. An isolated swipe changes the time by one second. Rapid swipes in the same direction build up to one minute per swipe. Pause swiping or change direction to return to one-second steps. Double-tap to request the system exit confirmation. The companion page lets you set an exact duration from 1 second to 59 minutes, 59 seconds and reset the timer.
+
+The glasses show large segmented digits that move directly to the upper-left when the timer starts. A dim progress line shows how much time is left, and native gesture hints appear when the timer is stopped. The timer updates individual containers in place to avoid a full redraw. See [Even Hub’s UI/UX Design Guidelines](https://hub.evenrealities.com/docs/build/design-guidelines) and [Display & UI System](https://hub.evenrealities.com/docs/build/display).
+
+Run `npm run dev --workspace @bobbyhub/countdown`, then `npm run simulate --workspace @bobbyhub/countdown` in a second terminal. For QR testing, follow the instructions below using port `5174` and the `@bobbyhub/countdown` workspace for both commands. Package it with `npm run pack --workspace @bobbyhub/countdown` to create `apps/countdown/countdown.ehpk`.
+
+### Countdown Dashboard widget
+
+Open **Even Hub → profile → Developer hub → Widget preview** in the Even Realities app and scan the countdown project’s existing QR code. Check **Card** and **Expanded**, then select **Add to Dashboard**. Use **Reload** to fetch the latest status while testing. Use **Prototype Mode** with the same URL to operate the timer. Widget preview requires Even Realities App 2.5.0 or later and a phone that can reach the dev server. See the [Even Hub widget guide](https://hub.evenrealities.com/docs/build/widgets).
+
+The widget refreshes every minute while the phone app is running. It shows the expected finish time while running, the remaining time while paused, and the completion state after expiry. The Card says **Open for controls** and the idle Expanded view says **Ready**. The dev server handles widget data on the local network.
+
+For an installable widget package, run the status service with `npm run widget:serve --workspace @bobbyhub/countdown` and expose `/widget/status` through your HTTPS host. Set `COUNTDOWN_WIDGET_ENDPOINT` to that full HTTPS URL when running the countdown pack command. With this variable unset, the pack command creates the plugin package and the widget remains available through local QR preview.
+
+## Local setup
+
+Use Node.js 24 with npm. Node.js 22.13 or later in the 22.x series is also supported. If you use nvm, run `nvm install` and `nvm use` from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+With the dev server running, open a second terminal at the repository root and run `npm run simulate`. The simulator loads `http://127.0.0.1:5173/` and displays “BobbyHub is ready.” Click to increment the counter. On the glasses, double-tap to request the system exit confirmation. See the [Even Hub Simulator guide](https://hub.evenrealities.com/docs/test/simulator).
+
+## Test on Even G2
+
+1. Pair the glasses in the Even Realities phone app and update their firmware. Sign in to the Even Hub website with the same account, then restart the phone app to enable developer features. See the [Even Hub quickstart](https://hub.evenrealities.com/docs/get-started/quickstart).
+2. Put the computer and phone on the same network. Start `npm run dev -- --host 0.0.0.0` to make the server reachable from your phone.
+3. Run `npm run qr -- --url http://192.168.1.100:5173/`, replacing the example IP with your computer’s LAN address. Scan the QR code in the phone app’s Prototype Mode and keep the server running. See [Even Hub local testing](https://hub.evenrealities.com/docs/test/local-testing).
+
+## Build and package
+
+```sh
+npm run build
+npm run pack
+```
+
+`build` type-checks and builds every app. `pack` builds the starter and produces `apps/starter/bobbyhub-starter.ehpk`. Both run locally without an Even Realities login. The CLI derives the minimum phone app version from the pinned SDK release. App registration, private testing and submission are described in the [Even Hub CLI guide](https://hub.evenrealities.com/docs/cli).
+
+## Add a project
+
+Use `apps/starter` as a starting point for another app under `apps/`. Give it a unique npm workspace name and an Even Hub package ID in `app.json`. Keep the SDK version in `package.json`, `min_sdk_version` in `app.json`, and the pack command’s `--sdk-ver` in sync. Run `npm install` from the repository root to update the shared lockfile. Use `npm run dev --workspace <name>` or `npm run pack --workspace <name>` to work on that app.

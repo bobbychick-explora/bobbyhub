@@ -2,6 +2,12 @@
 
 Workspace for Even Hub plugins for the Even Realities G2 glasses. The starter in `apps/starter` uses Vite, TypeScript, and the official Even Hub SDK. It displays a tap counter on the glasses and opens the system exit confirmation on a double-tap.
 
+## Codex skills
+
+Open BobbyHub in Codex to use the 15 Even Hub skills in [`.agents/skills`](.agents/skills). For example, ask `$glasses-ui` to lay out a G2 screen, `$handle-input` to wire a swipe, or `$simulator-automation` to verify that Countdown pauses and resumes. For packaging tasks, use the workspace commands below with `$build-and-deploy`.
+
+The skills are copied from [Even Realities’ Everything EvenHub repository](https://github.com/even-realities/everything-evenhub/tree/ff9d3b9a8861cd4a71032c16657a3352f8733cb2/plugins/everything-evenhub/skills) at commit `ff9d3b9` and retain the upstream [MIT license](.agents/skills/LICENSE).
+
 ## Countdown
 
 The countdown in `apps/countdown` starts at one minute. On the glasses, tap to start, pause, resume, or restart after time runs out. Swipe up or down to set the duration while ready or finished. While paused, swipes change the remaining time for the current run. Reset and restart still use the configured duration. An isolated swipe changes the time by one second. Rapid swipes in the same direction build up to one minute per swipe. Pause swiping or change direction to return to one-second steps. Double-tap to request the system exit confirmation. The companion page lets you set an exact duration from 1 second to 59 minutes, 59 seconds and reset the timer.

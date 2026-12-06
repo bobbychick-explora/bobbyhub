@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Countdown</title>
+  </head>
+  <body>
+    <main>
+      <h1>Countdown</h1>
+      <div class="readout">
+        <p id="state" role="status">Ready</p>
+        <div id="time" role="timer" aria-label="Time remaining">01:00</div>
+        <progress id="progress" max="60" value="60" aria-label="Time remaining"></progress>
+      </div>
+      <form id="controls">
+        <fieldset id="duration">
+          <legend>Duration</legend>
+          <label>Minutes <input id="minutes" type="number" inputmode="numeric" min="0" max="59" value="1" required /></label>
+          <label>Seconds <input id="seconds" type="number" inputmode="numeric" min="0" max="59" value="0" required /></label>
+        </fieldset>
+        <div class="buttons">
+          <button id="toggle" type="submit">Start</button>
+          <button id="reset" type="button" disabled>Reset</button>
+        </div>
+      </form>
+      <p class="hint">On the glasses, tap to start or pause. Swipe while paused to add or subtract remaining time.</p>
+      <p id="connection-error" role="status" hidden></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

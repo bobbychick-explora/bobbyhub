@@ -1,0 +1,20 @@
+{
+  "card": {
+    "containerTotalNum": 3,
+    "textObject": [
+      { "containerID": 1, "containerName": "title", "xPosition": 24, "yPosition": 64, "width": 304, "height": 32, "content": "Countdown" },
+      { "containerID": 2, "containerName": "primary", "xPosition": 24, "yPosition": 112, "width": 304, "height": 32, "content": "01:00" },
+      { "containerID": 3, "containerName": "hint", "xPosition": 24, "yPosition": 148, "width": 304, "height": 32, "content": "Open for controls" }
+    ],
+    "imageObject": []
+  },
+  "expanded": {
+    "containerTotalNum": 3,
+    "textObject": [
+      { "containerID": 1, "containerName": "title", "xPosition": 144, "yPosition": 56, "width": 368, "height": 32, "content": "Countdown" },
+      { "containerID": 2, "containerName": "primary", "xPosition": 144, "yPosition": 104, "width": 368, "height": 32, "content": "01:00" },
+      { "containerID": 3, "containerName": "secondary", "xPosition": 144, "yPosition": 140, "width": 368, "height": 32, "content": "Ready" }
+    ],
+    "imageObject": []
+  }
+}

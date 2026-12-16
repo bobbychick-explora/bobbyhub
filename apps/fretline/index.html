@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171b17" />
+    <title>Fretline · Guitar songbook</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <a id="home" class="brand" href="./" aria-label="Fretline home"><span class="brand-mark" aria-hidden="true"></span>Fretline</a>
+        <span id="glasses-status" class="connection">Browser mode</span>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <section class="library">
+            <h2>Songbook</h2>
+            <label class="sr-only" for="song">Song</label>
+            <select id="song" hidden></select>
+            <div class="library-actions">
+              <button id="new-song" type="button">+ Add song</button>
+              <button id="edit-song" type="button" hidden>Edit chart</button>
+            </div>
+            <div class="import-actions">
+              <button id="import-song" type="button">Import PDF</button>
+              <button id="import-link" type="button" hidden>Import Link</button>
+            </div>
+            <input id="pdf-file" type="file" accept="application/pdf,.pdf" aria-label="Choose chord sheet PDF" hidden />
+            <p id="import-status" class="help" role="status" hidden></p>
+            <p id="storage-error" class="error" role="alert"></p>
+          </section>
+          <section id="chord-reference" class="chord-reference" aria-labelledby="chord-heading" hidden>
+            <h2 id="chord-heading">Chord diagrams</h2>
+            <div id="chords" class="chords"></div>
+            <div id="diagram" class="diagram" aria-live="polite"></div>
+          </section>
+        </aside>
+
+        <section id="songbook" class="player" aria-labelledby="songbook-title">
+          <div class="player-title">
+            <h1 id="songbook-title">Choose a song</h1>
+          </div>
+          <ul id="song-list" class="song-list"></ul>
+        </section>
+
+        <section id="player" class="player" aria-labelledby="song-title" hidden>
+          <div class="player-title">
+            <h1 id="song-title"></h1>
+            <p id="song-artist"></p>
+          </div>
+          <div class="transport">
+            <button id="play" class="primary" type="button"><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Auto-scroll</span></button>
+            <button id="restart" class="restart" type="button" title="Back to start" aria-label="Back to start">↺</button>
+            <button id="tempo" type="button" aria-haspopup="dialog">Tempo</button>
+            <label class="speed" for="speed">
+              <span>Speed</span>
+              <input id="speed" type="range" min="4" max="40" value="10" />
+              <output id="speed-value" for="speed">10 lines/min</output>
+            </label>
+          </div>
+          <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+          <div id="chart" class="chart" tabindex="0" aria-label="Lyrics and chords"></div>
+          <footer class="player-footer">
+            <span id="position"></span>
+            <span id="gesture-hint">Select a lyric line to jump to it</span>
+          </footer>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="tempo-dialog" aria-labelledby="tempo-title">
+      <form id="tempo-form">
+        <h2 id="tempo-title">Song tempo</h2>
+        <p class="help">Tap along to the beat or enter a tempo. Two bars of 4/4 give you eight beats per line.</p>
+        <div class="tempo-fields">
+          <label>BPM<input id="bpm" type="number" inputmode="decimal" min="20" max="300" step="any" placeholder="Optional" /></label>
+          <label>Beats per line<input id="beats" type="number" inputmode="numeric" min="1" max="64" required /></label>
+        </div>
+        <button id="tap-tempo" type="button">Tap tempo</button>
+        <output id="tempo-preview" aria-live="polite"></output>
+        <p class="help">Apply to replace this song’s speed. Clear BPM to return to 10 lines/min.</p>
+        <p id="tempo-error" class="error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="tempo-cancel" type="button">Cancel</button>
+          <button class="primary" type="submit">Apply tempo</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="editor" aria-labelledby="editor-title">
+      <form id="song-form">
+        <h2 id="editor-title">Add song</h2>
+        <p id="import-review" class="help" hidden>Check the imported chords and lyrics before saving.</p>
+        <label>Title <input id="title" required maxlength="80" /></label>
+        <label>Artist <input id="artist" maxlength="80" /></label>
+        <label>Tempo (BPM)<input id="chart-bpm" type="number" inputmode="decimal" min="20" max="300" step="any" placeholder="Optional" /></label>
+        <label>Lyrics and chords
+          <textarea id="source" rows="8" required maxlength="40000" spellcheck="false" aria-describedby="source-help" placeholder="{Verse}&#10;[G]Your first [D]line"></textarea>
+        </label>
+        <p id="source-help" class="help">Place [G] before the lyric where the chord changes. Use {Verse} on its own line for a section heading.</p>
+        <details>
+          <summary>Custom chord tabs</summary>
+          <label class="sr-only" for="shapes">Custom chord tabs</label>
+          <textarea id="shapes" rows="3" maxlength="5000" spellcheck="false" aria-describedby="shapes-help" placeholder="G = 3 2 0 0 0 3"></textarea>
+          <p id="shapes-help" class="help">One chord per line, low E to high e. Use x for a muted string and 0 for an open string.</p>
+        </details>
+        <p id="editor-error" class="error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="cancel" type="button">Cancel</button>
+          <button class="primary" type="submit">Save song</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="link-dialog" aria-labelledby="link-title">
+      <form id="link-form">
+        <h2 id="link-title">Import Link</h2>
+        <label>Cifra Club or Ultimate Guitar link
+          <input id="link-url" type="url" maxlength="2048" autocomplete="url" placeholder="Paste a public chart URL" required />
+        </label>
+        <p id="link-status" class="help" role="status" hidden></p>
+        <div id="link-recovery" hidden>
+          <p class="help"><a id="link-open" target="_blank" rel="noopener noreferrer">Open chart in browser</a> and complete any checks. Save the page as HTML or print to PDF, then select it here. Files stay on this device.</p>
+          <input id="link-file" type="file" accept=".htm,.html,text/html,.pdf,application/pdf" aria-label="Saved chart page or PDF" hidden />
+          <button id="choose-link-file" type="button">Choose saved page or PDF</button>
+        </div>
+        <div class="dialog-actions">
+          <button id="link-cancel" type="button">Cancel</button>
+          <button id="link-submit" class="primary" type="submit">Import chart</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

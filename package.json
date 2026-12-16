@@ -10,6 +10,10 @@
     "simulate": "npm run simulate --workspace @bobbyhub/starter --",
     "qr": "npm run qr --workspace @bobbyhub/starter --",
     "build": "npm run build --workspaces",
-    "pack": "npm run pack --workspace @bobbyhub/starter --"
+    "pack": "npm run pack --workspace @bobbyhub/starter --",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
   }
 }
